@@ -1,0 +1,76 @@
+
+
+<html>
+<head>
+<title>Heart Monitor</title>
+</head>
+
+<body style="background:black; color:lime; font-family:Arial;">
+
+<h2>Heart Monitor</h2>
+
+<h1 id="bpm">72 BPM</h1>
+
+<p>Oxygen: <span id="oxygen">98</span>%</p>
+<p>Temperature: <span id="temp">36.8</span> C</p>
+<p>Blood Pressure: <span id="bp">120/80</span></p>
+
+<canvas id="screen" width="500" height="150"
+style="background:#111; border:1px solid lime;"></canvas>
+
+<p id="status">Monitor running...</p>
+
+<script>
+let bpm = 72;
+
+let canvas = document.getElementById("screen");
+let ctx = canvas.getContext("2d");
+
+let x = 0;
+let points = [];
+
+function update() {
+    bpm = Math.floor(Math.random() * 35) + 65;
+
+    document.getElementById("bpm").innerHTML = bpm + " BPM";
+    document.getElementById("oxygen").innerHTML = Math.floor(Math.random() * 4) + 96;
+    document.getElementById("temp").innerHTML = (36 + Math.random() * 2).toFixed(1);
+    document.getElementById("bp").innerHTML =
+        (110 + Math.floor(Math.random() * 20)) + "/" +
+        (70 + Math.floor(Math.random() * 15));
+}
+
+function draw() {
+    points.push(75 + Math.random() * 10);
+
+    if (x % 40 === 0) {
+        points.push(20);
+        points.push(130);
+        points.push(75);
+    }
+
+    if (points.length > 500) points.shift();
+
+    ctx.clearRect(0, 0, 500, 150);
+    ctx.beginPath();
+    ctx.strokeStyle = "lime";
+
+    for (let i = 0; i < points.length; i++) {
+        ctx.lineTo(i, points[i]);
+    }
+
+    ctx.stroke();
+
+    x++;
+    requestAnimationFrame(draw);
+}
+
+setInterval(update, 2000);
+
+update();
+draw();
+</script>
+
+</body>
+</html>
+
