@@ -4,8 +4,8 @@
 #include <WebServer.h>
 #include <ESPmDNS.h>
 
-const char *ssid = "AHotspot";
-const char *password = "Passwerd";
+const char *ssid = "SKYGUJD5";
+const char *password = "7V3r79CxHXBJ";
 
 WebServer server(80);
 

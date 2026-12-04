@@ -1,0 +1,11 @@
+.container{
+display: flex;
+justify-content: center;
+}
+.box{
+    width : 100px;
+    height : 100px;
+    background: linear-gradient(to bottom, black, black,black,black,black, black,black,black,green);
+    border-radius: 10px;
+    
+}
