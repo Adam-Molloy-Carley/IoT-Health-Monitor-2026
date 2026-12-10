@@ -1,5 +1,4 @@
-const char* WIFI_SSID = "YOUR_WIFI_NAME";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
 
 const char* TS_WRITE_KEY = "QDPJSG04BOCP7RFN";
+unsigned long TS_CHANNEL_ID = 3615431;
 //Read Key: U0V2LMFI81Z146R9

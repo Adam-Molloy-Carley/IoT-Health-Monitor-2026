@@ -17,8 +17,8 @@
 
 #define ACCEL_ADDR 0x18
 
-char ssid[]= "Network_Name_Here";
-char Pass[]= "Password_Here";
+char ssid[]= "SKYGUJD5";
+char Pass[]= "7V3r79CxHXBJ";
 
 WiFiClient client;
 
@@ -60,6 +60,7 @@ void readAccelerometer(int16_t &x, int16_t &y, int16_t &z)
   {
     Serial.println("Accelerometer reading failed!");
   }
+
 }
 
 void setup() {
@@ -82,11 +83,26 @@ void setup() {
   writeRegister(0x20, 0x94);
   delay(100);
 
-  Serial.println("Accelerometer initialized\n");
+  Serial.println("Accelerometer initialized\n"); 
+  
+  WiFi.mode(WIFI_STA);
+  ThingSpeak.begin(client);
 }
 
 void loop() {
 int16_t x = 0, y = 0, z = 0;
+
+if (WiFi.status() != WL_CONNECTED)
+  {
+    Serial.printf("Connecting to WiFi...\n");
+    WiFi.begin(ssid, Pass);
+    while (WiFi.status() != WL_CONNECTED)
+    {
+      delay(500);
+      Serial.print(".");
+    }
+    Serial.printf("\nConnected to WiFi!\n");
+  }
 
 readAccelerometer(x, y, z);
 
@@ -119,5 +135,17 @@ Serial.printf("==============================================\n");
   Serial.printf("BPM: %d per minute, SpO2: %d\n", BPM, SpO2);
   Serial.printf("==============================================\n");
 
+  ThingSpeak.setField(3, temperature);
+  ThingSpeak.setField(4, humidity);
+  ThingSpeak.setField(1, BPM);
+  ThingSpeak.setField(2, SpO2);
+
+  int n = ThingSpeak.writeFields(TS_CHANNEL_ID, TS_WRITE_KEY);
+  if(n == 200){
+    Serial.println("Channel update successful.");
+  }
+  else{
+    Serial.println("Problem updating channel. HTTP error code " + String(x));
+  }
   delay(5000);
 }
