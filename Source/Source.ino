@@ -21,8 +21,8 @@
 
 #define ACCEL_ADDR 0x18
 
-char ssid[]= "SKYGUJD5";
-char Pass[]= "7V3r79CxHXBJ";
+char ssid[]= "AHotspot";
+char Pass[]= "Passwerd";
 
 WiFiClient client;
 WebServer server(80);
@@ -103,16 +103,7 @@ void setup() {
   WiFi.mode(WIFI_STA);
   ThingSpeak.begin(client);
 
- 
-
-  Serial.println("Webserver started!");
-  Serial.println(WiFi.localIP());
-}
-
-void loop() {
-int16_t x = 0, y = 0, z = 0;
-
-if (WiFi.status() != WL_CONNECTED)
+ if (WiFi.status() != WL_CONNECTED)
   {
     Serial.printf("Connecting to WiFi...\n");
     WiFi.begin(ssid, Pass);
@@ -126,15 +117,24 @@ if (WiFi.status() != WL_CONNECTED)
   } 
 
   server.on("/", handleRoot);
-server.begin();
+  server.begin();
+
+
+  Serial.println("Webserver started!");
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {
+int16_t x = 0, y = 0, z = 0;
+
 server.handleClient();
 
 readAccelerometer(x, y, z);
 
-float accelX = x * 0.000244;
-float accelY = y * 0.000244;
-float accelZ = z * 0.000244;
-
+float accelX = x * 0.000061;
+float accelY = y * 0.000061;
+float accelZ = z * 0.000061;
+serial.printf("Accelerometer Readings...\n");
 Serial.printf("==============================================\n");
 Serial.printf("X: %.3f g, Y: %.3f g, Z: %.3f g\n",
               accelX, accelY, accelZ);
@@ -168,8 +168,8 @@ Serial.printf("==============================================\n");
   ThingSpeak.setField(3, temperature);
   ThingSpeak.setField(4, humidity);
   
-
   int n = ThingSpeak.writeFields(TS_CHANNEL_ID, TS_WRITE_KEY);
+  
   if(n == 200){
     Serial.println("Channel update successful.");
   }
