@@ -1,23 +1,3 @@
-#include <WiFi.h>
-#include <WiFiClient.h>
-#include <WebServer.h>
-#include <ESPmDNS.h>
-#include <Wire.h>
-#include <DHT.h>
-
-#include "DFRobot_BloodOxygen_S.h"
-#include "LIS2DW12Sensor.h"
-#include "secrets.h"
-#include "ThingSpeak.h"
-
-
-#define LED 2
-#define DHTPIN 4
-#define DHTTYPE DHT11
-#define SDA 21
-#define SCL 22
-
-#define ACCEL_ADDR 0x18
 
 #include <WiFi.h>
 #include <WiFiClient.h>
@@ -25,6 +5,7 @@
 #include <ESPmDNS.h>
 #include <Wire.h>
 #include <DHT.h>
+#include "homepage.h"
 
 #include "DFRobot_BloodOxygen_S.h"
 #include "LIS2DW12Sensor.h"
