@@ -10,6 +10,8 @@
 #include "secrets.h"
 #include "ThingSpeak.h"
 
+
+#define LED 2
 #define DHTPIN 4
 #define DHTTYPE DHT11
 #define SDA 21
