@@ -19,6 +19,27 @@
 
 #define ACCEL_ADDR 0x18
 
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <WebServer.h>
+#include <ESPmDNS.h>
+#include <Wire.h>
+#include <DHT.h>
+
+#include "DFRobot_BloodOxygen_S.h"
+#include "LIS2DW12Sensor.h"
+#include "secrets.h"
+#include "ThingSpeak.h"
+
+
+#define LED 2
+#define DHTPIN 4
+#define DHTTYPE DHT11
+#define SDA 21
+#define SCL 22
+
+#define ACCEL_ADDR 0x18
+
 char ssid[]= "SKYGUJD5";
 char Pass[]= "7V3r79CxHXBJ";
 
@@ -86,7 +107,7 @@ void setup() {
   delay(100);
 
   Serial.println("Accelerometer initialized\n"); 
-  
+  pinMode(LED, OUTPUT);
   WiFi.mode(WIFI_STA);
   ThingSpeak.begin(client);
 }
@@ -104,6 +125,7 @@ if (WiFi.status() != WL_CONNECTED)
       Serial.print(".");
     }
     Serial.printf("\nConnected to WiFi!\n");
+    digitalWrite(LED, HIGH);
   }
 
 readAccelerometer(x, y, z);
@@ -137,17 +159,21 @@ Serial.printf("==============================================\n");
   Serial.printf("BPM: %d per minute, SpO2: %d\n", BPM, SpO2);
   Serial.printf("==============================================\n");
 
+  if (BPM > 0 && BPM <= 250 && SpO2 >= 70 && SpO2 <= 100) {
+    ThingSpeak.setField(1, BPM);
+    ThingSpeak.setField(2, SpO2);
+  }
+  
   ThingSpeak.setField(3, temperature);
   ThingSpeak.setField(4, humidity);
-  ThingSpeak.setField(1, BPM);
-  ThingSpeak.setField(2, SpO2);
+  
 
   int n = ThingSpeak.writeFields(TS_CHANNEL_ID, TS_WRITE_KEY);
   if(n == 200){
     Serial.println("Channel update successful.");
   }
   else{
-    Serial.println("Problem updating channel. HTTP error code " + String(x));
+    Serial.println("Problem updating channel. HTTP error code " + String(n));
   }
-  delay(5000);
+  delay(20000);
 }
