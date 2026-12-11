@@ -134,7 +134,7 @@ readAccelerometer(x, y, z);
 float accelX = x * 0.000061;
 float accelY = y * 0.000061;
 float accelZ = z * 0.000061;
-serial.printf("Accelerometer Readings...\n");
+Serial.printf("Accelerometer Readings...\n");
 Serial.printf("==============================================\n");
 Serial.printf("X: %.3f g, Y: %.3f g, Z: %.3f g\n",
               accelX, accelY, accelZ);
