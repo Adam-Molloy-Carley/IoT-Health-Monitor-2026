@@ -5,14 +5,47 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <title>Document</title>
+  <style>
+  body {
+    background: linear-gradient(to bottom, black, black,black,black,black, black,black,black,green);
+    min-height: 100vh;
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="box", id="box1"></div>
-    <div class="box", id="box1"></div>
-    <div class="box", id="box1"></div>
-    <div class="box", id="box1"></div>
-  </div>
-  
+
+    <header>
+        <h1>Health Monitoring Dashboard</h1>
+        <p>ESP32 IoT Monitoring System</p>
+    </header>
+
+    <div class="container">
+
+        <div class="box">
+            <h2>Heart Rate</h2>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3615431/charts/1?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&type=line&update=15"></iframe>
+        </div>
+
+        <div class="box">
+            <h2>Blood Oxygen</h2>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3615431/charts/2?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&type=line&update=15"></iframe>
+        </div>
+
+        <div class="box">
+            <h2>Temperature</h2>
+           <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3615431/charts/3?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&type=line&update=15"></iframe>
+        </div>
+
+        <div class="box">
+            <h2>Humidity</h2>
+            <iframe width="450" height="260" style="border: 1px solid #cccccc;" src="https://thingspeak.com/channels/3615431/charts/4?bgcolor=%23ffffff&color=%23d62020&dynamic=true&results=60&type=line&update=15"></iframe>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>IoT Health Monitoring Project - 2026</p>
+    </footer>
+
 </body>
 </html>
