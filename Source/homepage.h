@@ -2,6 +2,8 @@
 // F(R"=====( HTML code here )=====");
 // If you have 1 reading then you probably have 2 literal strings
 // If you have 2 readings then you probably have 3 literal strings etc.
+#pragma once
+
 
 String homePagePart1 = F(R"=====(
     <!DOCTYPE html>
@@ -9,13 +11,80 @@ String homePagePart1 = F(R"=====(
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
   <title>Document</title>
   <style>
-  body {
+)=====");
+
+String homePagePart2 = F(R"=====(
+* {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom, black, black, black, green);
+    min-height: 100vh;
+    margin: 0;
+overflow-y: auto;
+    overflow-x: hidden;
+}
+
+header {
+    width: 100%;
+    height: 100px;
+    background-color: darkgreen;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    width: 825px;
+    margin: 30px auto;
+}
+
+.box {
+    width: 500px;
+    height: 300px;
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.box h2 {
+    text-align: center;
+}
+
+.box iframe {
+    width: 100%;
+    height: 220px;
+    border: none;
+}
+
+footer {
+    width: 100%;
+    height: 60px;
+    background-color: darkgreen;
+    color: white;
+    text-align: center;
+    padding: 5px;
+    box-sizing: border-box;
+}
+body {
     background: linear-gradient(to bottom, black, black,black,black,black, black,black,black,green);
     min-height: 100vh;
   }
+)=====");
+
+String homePagePart3 = F(R"=====(
+   
 </style>
 </head>
 <body>
@@ -56,68 +125,3 @@ String homePagePart1 = F(R"=====(
 </body>
 </html>
 )=====");
-
-String homePagePart2 = F(R"=====(
-    * {
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-    background: linear-gradient(to bottom, black, black, black, green);
-    min-height: 100vh;
-    margin: 0;
-overflow-y: auto;
-    overflow-x: hidden;
-}
-
-/* HEADER */
-header {
-    width: 100%;
-    height: 100px;
-    background-color: darkgreen;
-    color: white;
-    text-align: center;
-    padding: 10px;
-    box-sizing: border-box;
-}
-
-/* FOUR BOXES */
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 25px;
-    width: 825px;
-    margin: 30px auto;
-}
-
-.box {
-    width: 500px;
-    height: 300px;
-    background-color: white;
-    border-radius: 12px;
-    padding: 15px;
-    box-sizing: border-box;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-.box h2 {
-    text-align: center;
-}
-
-.box iframe {
-    width: 100%;
-    height: 220px;
-    border: none;
-}
-
-footer {
-    width: 100%;
-    height: 60px;
-    background-color: darkgreen;
-    color: white;
-    text-align: center;
-    padding: 5px;
-    box-sizing: border-box;
-})=====");

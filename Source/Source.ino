@@ -25,6 +25,7 @@ char ssid[]= "SKYGUJD5";
 char Pass[]= "7V3r79CxHXBJ";
 
 WiFiClient client;
+WebServer server(80);
 
 unsigned long int myChannelID = 1234567;
 const char* myWriteKey = "YOUR_WRITE_API_KEY";
@@ -67,6 +68,16 @@ void readAccelerometer(int16_t &x, int16_t &y, int16_t &z)
 
 }
 
+void handleRoot() {
+
+    String webpage = homePagePart1;
+    webpage += homePagePart2;
+    webpage += homePagePart3;
+
+    server.send(200, "text/html", webpage);
+
+}
+
 void setup() {
   Serial.begin(115200);
   dht.begin();
@@ -91,6 +102,11 @@ void setup() {
   pinMode(LED, OUTPUT);
   WiFi.mode(WIFI_STA);
   ThingSpeak.begin(client);
+
+ 
+
+  Serial.println("Webserver started!");
+  Serial.println(WiFi.localIP());
 }
 
 void loop() {
@@ -107,7 +123,11 @@ if (WiFi.status() != WL_CONNECTED)
     }
     Serial.printf("\nConnected to WiFi!\n");
     digitalWrite(LED, HIGH);
-  }
+  } 
+
+  server.on("/", handleRoot);
+server.begin();
+server.handleClient();
 
 readAccelerometer(x, y, z);
 
